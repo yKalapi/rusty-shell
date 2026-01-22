@@ -1,13 +1,23 @@
+mod errors;
 mod utilities;
-use crate::utilities::get_user_input;
-use anyhow::Result;
+
 #[allow(unused_imports)]
 use std::io::{self, Write};
+
+use crate::{
+    errors::CustomError,
+    utilities::{get_user_input, print_error},
+};
+
+use anyhow::Result;
 
 pub fn run() -> Result<()> {
     print!("$ ");
     io::stdout().flush().unwrap();
     let user_input = get_user_input()?;
-    println!("command not found: ${user_input}");
+    let error_message = CustomError::CommandNotFound(user_input.trim().to_string());
+
+    print_error(error_message);
+
     Ok(())
 }
