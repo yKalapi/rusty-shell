@@ -1,12 +1,11 @@
-use codecrafters_shell::run;
-use std::process;
+use codecrafters_shell::{run, utilities::exit};
 
 fn main() {
     match run() {
-        Ok(()) => process::exit(0),
+        Ok(()) => exit(0),
         Err(CustomError) => {
             eprintln!("Error: {}", CustomError);
-            process::exit(1);
+            exit(1);
         }
     };
 }

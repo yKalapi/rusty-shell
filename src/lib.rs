@@ -1,28 +1,25 @@
 mod commands;
 mod errors;
-mod utilities;
+pub mod utilities;
 
 #[allow(unused_imports)]
 use std::io::{self, Write};
-use std::process;
 
 use crate::{
     commands::Command,
     errors::CustomError,
-    utilities::{get_user_input, print_error},
+    utilities::{exit, get_user_command, print_error, print_prompt},
 };
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 
 pub fn run() -> Result<()> {
     loop {
-        print!("$ ");
-        io::stdout().flush().unwrap();
-        let user_input = get_user_input()?;
-        let command = Command::from(user_input);
+        print_prompt();
+        let command = get_user_command().context("Getting user command")?;
 
         match command {
-            Command::Exit => process::exit(0),
+            Command::Exit => exit(0),
             Command::NotFound(command) => {
                 let error_message = CustomError::CommandNotFound(command.trim().to_string());
                 print_error(error_message);
