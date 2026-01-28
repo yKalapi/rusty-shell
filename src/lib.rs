@@ -1,4 +1,5 @@
 mod commands;
+mod echo;
 mod errors;
 pub mod utilities;
 
@@ -7,6 +8,7 @@ use std::io::{self, Write};
 
 use crate::{
     commands::Command,
+    echo::echo,
     errors::CustomError,
     utilities::{get_user_command, print_error, print_prompt},
 };
@@ -19,6 +21,7 @@ pub fn run() -> Result<()> {
         let command = get_user_command().context("Getting user command")?;
 
         match command {
+            Command::Echo(_, arguments) => echo(arguments),
             Command::Exit => break,
             Command::NotFound(command) => {
                 let error_message = CustomError::CommandNotFound(command.trim().to_string());
