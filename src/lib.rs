@@ -1,14 +1,13 @@
-mod commands;
+mod builtin_commands;
 
 mod errors;
 pub mod utilities;
 
-use std::fmt::Arguments;
 #[allow(unused_imports)]
 use std::io::{self, Write};
 
 use crate::{
-    commands::{Command, built_in_type::built_in_type, echo::echo},
+    builtin_commands::{Command, builtin_type::builtin_type, echo::echo},
     errors::CustomError,
     utilities::{get_user_command, print_error, print_prompt},
 };
@@ -23,7 +22,7 @@ pub fn run() -> Result<()> {
         match command {
             Command::Echo(arguments) => echo(arguments),
             Command::Exit => break,
-            Command::Type(arguments) => built_in_type(arguments),
+            Command::Type(arguments) => builtin_type(arguments),
             Command::NotFound(command) => {
                 let error_message = CustomError::CommandNotFound(command.trim().to_string());
                 print_error(error_message);

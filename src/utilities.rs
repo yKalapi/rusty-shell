@@ -4,7 +4,7 @@ use std::fmt::Display;
 use std::io::{self, Write, stdin};
 use std::process;
 
-use crate::commands::Command;
+use crate::builtin_commands::Command;
 
 pub fn get_user_input() -> Result<String> {
     let mut user_input = String::new();
